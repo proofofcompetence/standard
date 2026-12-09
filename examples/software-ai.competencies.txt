@@ -1,0 +1,29 @@
+# competencies.txt — Alice Chen
+# Updated: 2026-11-30
+
+## Identity
+- Site: https://alice.example
+- GitHub: https://github.com/alice-example
+- Both link back to this file.
+
+## Evidence
+- 2025-06 to 2026-02. Ran the job queue for a three-person team on a
+  $40/month budget. Removed the Redis cache after cold-start
+  inconsistencies; p95 latency rose from 180 ms to 310 ms, inside the SLA.
+  Postmortem: https://alice.example/notes/queue-postmortem
+  Code: https://github.com/alice-example/mini-queue
+
+- 2025-11. Fixed a retry storm under partial network partition in an
+  open-source worker library. Two review rounds; first approach rejected.
+  PR: https://github.com/example-oss/worker/pull/418
+
+- 2026-03 to 2026-08. Built a 120-case test set where coding assistants
+  produce queue code that loses messages on restart. 31 cases still fail
+  on current models.
+  Cases and results: https://github.com/alice-example/queue-evals
+
+## Trail
+- Weekly debugging notes, 2025-03 to present, including wrong turns.
+  https://github.com/alice-example/lab-notes
+- First version of the queue (2024), kept for comparison. Do not use.
+  https://github.com/alice-example/queue-v0

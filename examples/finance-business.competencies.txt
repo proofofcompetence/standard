@@ -1,0 +1,30 @@
+# competencies.txt — Daniel Okafor
+# Updated: 2026-10-18
+
+## Identity
+- Site: https://okafor.example
+- LinkedIn: https://linkedin.example/in/daniel-okafor
+- The site footer links to this file.
+
+## Evidence
+- 2025-02 to present. Line-by-line readings of nine annual reports
+  (10-K) from mid-cap US retailers. Each reading lists the three
+  numbers I trust least and why.
+  Index: https://okafor.example/filings
+
+- 2025-03-14. Published a forecast that one retailer's gross margin
+  would fall by more than 150 bps within two quarters. It fell by
+  90 bps. Wrote up what I got wrong (lease accounting change).
+  Forecast: https://okafor.example/forecasts/2025-03-14
+  Review: https://okafor.example/forecasts/2025-09-02-review
+
+- 2025-10. Rebuilt a published valuation model from a public equity
+  research note and found a circular reference that moved the target
+  price by 11%. The author replied and corrected it.
+  Write-up and reply: https://okafor.example/notes/model-rebuild
+
+## Trail
+- All forecasts since 2025, with outcomes, including the misses.
+  https://okafor.example/forecasts
+- Working spreadsheets, unedited.
+  https://github.com/okafor-example/filings-workbooks

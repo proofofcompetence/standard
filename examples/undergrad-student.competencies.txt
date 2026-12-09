@@ -1,0 +1,29 @@
+# competencies.txt — Tomás Rivera
+# Second-year undergraduate, statistics
+# Updated: 2026-11-02
+
+## Identity
+- GitHub: https://github.com/tomas-example
+- This file lives in my profile repository. I have no personal domain.
+
+## Evidence
+- 2026-02 to 2026-05. Applied the linear regression from my second
+  course to a city's public bike-share data. The first model
+  predicted negative ride counts. Traced it to missing winter months
+  and a station that changed ID.
+  Notebook and notes: https://github.com/tomas-example/bike-share
+
+- 2026-06. Reported the station ID problem to the dataset's
+  maintainers. They confirmed it and added a mapping table.
+  Issue thread: https://github.com/example-city/open-data/issues/212
+
+- 2026-09 to present. Each week I take one formula from lectures and
+  try it on real data. Nine entries so far; four ended in "this did
+  not work and I do not yet know why".
+  https://github.com/tomas-example/weekly
+
+## Trail
+- Course problem sets with my own wrong answers marked.
+  https://github.com/tomas-example/problem-sets
+- A sports-prediction project from first year. It does not work.
+  https://github.com/tomas-example/old-predictions

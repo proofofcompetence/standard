@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Proof of Competence</title>
+  <style>
+    .ground { fill: #15181b; }
+    .stroke { stroke: #f3f4f2; }
+    .end { fill: #8fb0ff; }
+    @media (prefers-color-scheme: dark) {
+      .ground { fill: #e6e8ea; }
+      .stroke { stroke: #111315; }
+      .end { fill: #2450b5; }
+    }
+  </style>
+  <rect class="ground" width="32" height="32"/>
+  <path class="stroke" d="M8.5 8v16M8.5 16h9" fill="none" stroke-width="3"/>
+  <rect class="end" x="19.5" y="12.5" width="7" height="7"/>
+</svg>

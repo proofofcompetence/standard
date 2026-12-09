@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proof of Competence Credibility Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_url",
+    "audited_at",
+    "credibility_overview",
+    "checks",
+    "red_flags"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "target_url": { "type": "string", "format": "uri" },
+    "audited_at": { "type": "string", "format": "date-time" },
+    "crawl_summary": {
+      "type": "object",
+      "properties": {
+        "pages_inspected": { "type": "integer", "minimum": 0 },
+        "unreachable_links": { "type": "integer", "minimum": 0 },
+        "max_depth_reached": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "credibility_overview": {
+      "type": "object",
+      "required": ["verdict", "confidence", "summary"],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": ["high_trust", "medium_trust", "low_trust", "flagged_adversarial"]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "summary": { "type": "string" }
+      }
+    },
+    "checks": { "type": "object" },
+    "red_flags": { "type": "array", "items": { "type": "object" } },
+    "interview_verification_hooks": { "type": "array", "items": { "type": "object" } }
+  }
+}

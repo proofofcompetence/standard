@@ -1,0 +1,32 @@
+# competencies.txt — Priya Raman
+# Updated: 2026-09-05
+# Nothing here contains client, employer or patient information.
+# Every source is a published ruling or a public document.
+
+## Identity
+- Site: https://raman.example
+- Bar directory entry: https://bar.example/members/raman-p
+- The directory entry lists this site.
+
+## Evidence
+- 2025-05 to 2026-04. Twelve case notes on published appellate
+  rulings about software licensing. Each note states both sides'
+  arguments, the point where I think the reasoning is weakest, and
+  what I would have filed instead.
+  Index: https://raman.example/case-notes
+
+- 2025-12. One of those notes argued a ruling would be narrowed on
+  appeal. It was upheld in full. Added a postscript on what I
+  misjudged about the standard of review.
+  Note and postscript: https://raman.example/case-notes/2025-12-licence-scope
+
+- 2026-01 to 2026-06. A set of 80 contract-law questions where AI
+  assistants cite cases that do not exist or misstate a holding,
+  with the correct authority for each.
+  Questions and scoring: https://github.com/raman-example/citation-checks
+
+## Trail
+- Reading log of rulings, 2025 to present, one paragraph each.
+  https://raman.example/log
+- Early case notes I no longer agree with, left unedited.
+  https://raman.example/case-notes/archive

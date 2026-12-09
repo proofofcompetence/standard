@@ -1,0 +1,46 @@
+# Tasks for the public Proof of Competence standard repository.
+# This repo is plain text: Markdown, example files and skills. It has no build.
+
+[tasks.zip]
+description = "📦 Build dist/proof-of-competence-skills.zip from skills/v1/"
+run = "sh scripts/build-skills-zip.sh"
+
+[tasks.check]
+description = "🔎 Check that VERSION is well formed and every skill has a SKILL.md with a matching name"
+run = """
+set -eu
+version=$(tr -d '[:space:]' < VERSION)
+echo "$version" | grep -Eq '^[0-9]+\\.[0-9]+\\.[0-9]+$' || { echo "VERSION must be MAJOR.MINOR.PATCH, got '$version'"; exit 1; }
+for dir in skills/v1/*/; do
+  name=$(basename "$dir")
+  [ -f "$dir/SKILL.md" ] || { echo "missing $dir/SKILL.md"; exit 1; }
+  grep -q "^name: poc-$name$" "$dir/SKILL.md" || { echo "$dir/SKILL.md: name must be poc-$name"; exit 1; }
+done
+echo "ok: version $version"
+"""
+
+# Changes the public repository: creates and pushes a tag. Run on purpose.
+[tasks.release]
+description = "🏷️ Tag the current commit as v<VERSION>, push the tag, and attach the skills zip to a GitHub release"
+depends = ["check"]
+run = """
+set -eu
+version=$(tr -d '[:space:]' < VERSION)
+tag="v$version"
+[ "$(git branch --show-current)" = "main" ] || { echo "Release from main only."; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "Working tree is not clean. Commit first."; exit 1; }
+git fetch --tags --quiet origin
+if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+  echo "Tag $tag already exists. Edit VERSION, commit, then release again."; exit 1
+fi
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "main differs from origin/main. Push first."; exit 1; }
+git tag -a "$tag" -m "Proof of Competence $tag"
+git push origin "$tag"
+sh scripts/build-skills-zip.sh
+if command -v gh >/dev/null 2>&1; then
+  gh release create "$tag" dist/proof-of-competence-skills.zip --title "$tag" --generate-notes
+else
+  echo "gh not found: tag pushed, no GitHub release created."
+fi
+echo "Released $tag"
+"""
